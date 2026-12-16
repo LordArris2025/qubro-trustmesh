@@ -1,0 +1,27 @@
+{
+  "version": "34",
+  "vendors": [
+    {
+      "id": "a",
+      "url": "https://qubro-tm-a.vercel.app"
+    },
+    {
+      "id": "b",
+      "url": "https://qubro-tm-b.vercel.app"
+    },
+    {
+      "id": "c",
+      "url": "https://qubro-tm-c.vercel.app"
+    }
+  ],
+  "routerOrigins": [
+    "https://api.otari.ai",
+    "https://eu.api.otari.ai",
+    "https://openrouter.ai",
+    "https://api.meta.ai",
+    "https://generativelanguage.googleapis.com",
+    "https://api.groq.com",
+    "https://api.openai.com",
+    "https://api.anthropic.com"
+  ]
+}

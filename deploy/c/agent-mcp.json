@@ -1,0 +1,7 @@
+{
+  "protocol": "cheapocargo-agent-mcp/v1",
+  "network": "cheapocargo_quotes",
+  "front_man": "cheapocargo_sales",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

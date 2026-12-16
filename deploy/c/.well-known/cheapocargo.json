@@ -1,0 +1,18 @@
+{
+  "protocol": "cheapocargo-link/v1",
+  "exports": [
+    {
+      "network": "cheapocargo_quotes",
+      "front_man": "cheapocargo_sales",
+      "aliases": [
+        "cheapocargo_quotes",
+        "cheapocargo_sales"
+      ],
+      "url": "cheapocargo_quotes"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

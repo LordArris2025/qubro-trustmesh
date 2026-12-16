@@ -1,0 +1,91 @@
+{
+  "when": "2026-12-16T03:52:21.893Z",
+  "failed": 0,
+  "results": [
+    {
+      "name": "T1 A verified",
+      "ok": true,
+      "detail": "Trusted · 90/100"
+    },
+    {
+      "name": "T1 B verified",
+      "ok": true,
+      "detail": "Trusted · 90/100"
+    },
+    {
+      "name": "T1 C blocked before running",
+      "ok": true,
+      "detail": "Blocked · ORIGIN_MISMATCH"
+    },
+    {
+      "name": "T1 ask button names 2 vendors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T1 winner is Swiftline at MYR 220",
+      "ok": true,
+      "detail": "Swiftline Couriers · MYR 220Cheapest verified quote within your budget of MYR 250 and arri"
+    },
+    {
+      "name": "T1 mentions B and C outcome",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T1 receipt chain intact",
+      "ok": true,
+      "detail": "Chain intact: 10 entries, each hash covers the one before."
+    },
+    {
+      "name": "T1 edited receipt copy is detected",
+      "ok": true,
+      "detail": "You edited a copy of entry #1: chain BROKEN at #1. A changed receipt is detectab"
+    },
+    {
+      "name": "T1 no page errors (ignoring expected 403)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T2 poisoned B reply discarded",
+      "ok": true,
+      "detail": "Reply quarantined"
+    },
+    {
+      "name": "T2 winner still A",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T2 ledger shows reply.blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T3 both vendors ignoring the contract: no safe quote",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T4 budget 200: nothing chosen",
+      "ok": true,
+      "detail": "Reply rejected / Reply rejected / Blocked · ORIGIN_MISMATCH"
+    },
+    {
+      "name": "T5 personal details redacted before egress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T5 still gets a winner",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T6 no horizontal scroll at 390px",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

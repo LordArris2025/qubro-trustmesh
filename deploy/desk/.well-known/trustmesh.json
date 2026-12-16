@@ -1,0 +1,17 @@
+{
+  "protocol": "trustmesh-link/v1",
+  "exports": [
+    {
+      "network": "procurement_desk",
+      "front_man": "procurement_desk",
+      "aliases": [
+        "procurement_desk"
+      ],
+      "url": "procurement_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

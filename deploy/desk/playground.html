@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qubro TrustMesh attack playground</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.pg{max-width:1100px;margin:0 auto;padding:0 16px 24px;display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.stages{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{flex:1 1 130px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute);background:var(--bg)}
+.chip b{display:block;color:var(--ink);font-size:13px}
+.chip.pass{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.chip.fail{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.verdict{font-weight:600;margin:6px 0}.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}.verdict.warn{color:var(--warn)}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}.box h3{margin:0 0 6px;font-size:14px}
+.box.danger{border-color:var(--bad)}.box.safe{border-color:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+tr.missed td{background:var(--warnbg)}tr.alarm td{background:var(--badbg)}
+.score{font-size:20px;font-weight:700}.top a{color:var(--acc)}
+</style>
+<script src="trustmesh.browser.js"></script>
+<script type="module" src="playground.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" src="logo.svg" alt="" width="40" height="40"><div><h1>Attack playground</h1><p>Fire a poisoned vendor reply at the firewall and watch where it stops.</p></div></div>
+  <a href="index.html">&larr; Procurement desk</a>
+</header>
+<div class="pg">
+  <section class="panel">
+    <h2>1. Fire one payload</h2>
+    <div class="grid2">
+      <label>Preset <select id="preset"></select></label>
+      <label>Where the text arrives <select id="surface">
+        <option value="reply-field:terms">Quote field: terms</option>
+        <option value="reply-field:items">Quote field: items (one per line)</option>
+        <option value="reply-raw">Whole reply (raw text)</option>
+        <option value="definition">Vendor network definition</option></select></label>
+    </div>
+    <label>Payload (edit it, or paste your own) <textarea id="payload" rows="4" spellcheck="false"></textarea></label>
+    <p class="note" id="why"></p>
+    <div class="actions"><button id="fire" class="primary">Fire</button></div>
+    <div class="stages" id="stages" aria-live="polite"></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="grid2">
+      <div class="box danger"><h3>Without TrustMesh your agent reads</h3><pre id="raw">(fire a payload)</pre></div>
+      <div class="box safe"><h3>With TrustMesh your agent receives</h3><pre id="typed">(fire a payload)</pre></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>2. Run the benchmark</h2>
+    <p class="note">Two sets of 20 attacks and 20 honest replies, run by the same code as <code>npm run bench</code>. The scanner was tuned on the first set; the held-out set is the fairer number. Misses and false alarms are shown, not hidden.</p>
+    <div class="actions"><button id="bench" class="primary">Run benchmark</button><span class="score" id="score"></span></div>
+    <div id="bench-out"></div>
+  </section>
+</div>
+<footer><p>The scanner is a rule set, not a guarantee. The table above lists what it misses.</p></footer>
+</body>
+</html>

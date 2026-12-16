@@ -1,0 +1,68 @@
+{
+  "brand": "Qubro TrustMesh",
+  "networks": [
+    {
+      "name": "procurement_desk",
+      "front_man": "procurement_desk",
+      "hocon": "./procurement_desk.network.json",
+      "description": "Procurement desk that verifies vendor agents before they run.",
+      "tags": [
+        "agentified-website",
+        "trust"
+      ],
+      "sample_queries": [
+        "Quote: parcel 20 kg, Kuala Lumpur to Penang."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://qubro-tm-a.vercel.app",
+    "https://qubro-tm-b.vercel.app",
+    "https://qubro-tm-c.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the vendor sites in allowed_peers, after TrustMesh verifies them and the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "trustmesh-agent-mcp/v1",
+    "network": "procurement_desk",
+    "front_man": "procurement_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4fd8"
+  },
+  "linking": {
+    "protocol": "trustmesh-link/v1",
+    "exports": [
+      {
+        "network": "procurement_desk",
+        "front_man": "procurement_desk",
+        "aliases": [
+          "procurement_desk"
+        ],
+        "url": "procurement_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

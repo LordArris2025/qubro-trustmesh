@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qubro TrustMesh procurement desk</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="trustmesh.browser.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" src="logo.svg" alt="" width="40" height="40"><div><h1>Qubro TrustMesh</h1><p>A padlock for AI agents. Only verified vendor agents run in your browser.</p></div></div>
+  <a href="playground.html" class="pglink">Attack playground &rarr;</a>
+  <div class="mode" role="group" aria-label="Model mode">
+    <label><input type="radio" name="mode" value="demo"> Demo (no key, scripted vendor model)</label>
+    <label><input type="radio" name="mode" value="live"> Live (your own AI key)</label>
+  </div>
+</header>
+
+<main>
+  <section class="panel ask" aria-labelledby="h-ask">
+    <h2 id="h-ask">1. What do you need?</h2>
+    <label>Request
+      <textarea id="intent" rows="3">Deliver a 20 kg parcel from Kuala Lumpur to Penang today.</textarea>
+    </label>
+    <div class="row">
+      <label>Budget (MYR) <input id="budget" type="number" min="1" value="250"></label>
+      <label>Needed within (hours) <input id="hours" type="number" min="1" max="72" value="8"></label>
+    </div>
+    <p class="note">Your budget and deadline stay in this page. They are never sent to a vendor.</p>
+    <div class="actions"><button id="btn-verify" class="primary">Find and verify vendors</button></div>
+    <details class="demo-controls" id="demo-controls"><summary>Demo controls: make a vendor's model misbehave</summary>
+      <label>Swiftline <select data-demo="a"><option>honest</option><option>poisoned</option><option>prose</option></select></label>
+      <label>Harbor Freight <select data-demo="b"><option>honest</option><option>poisoned</option><option>prose</option></select></label>
+    </details>
+    <details class="live-setup"><summary>AI model settings (live mode)</summary><div id="agent-app"></div></details>
+  </section>
+
+  <section class="panel" aria-labelledby="h-mesh">
+    <h2 id="h-mesh">2. Vendors</h2>
+    <p id="mesh-hint" class="note">Press "Find and verify vendors". Each vendor is checked before anything of theirs runs.</p>
+    <div id="vendors" class="vendors"></div>
+    <div class="actions"><button id="btn-ask" class="primary" disabled>Allow and ask verified vendors</button><span id="consent-note" class="note"></span></div>
+  </section>
+
+  <section class="panel" id="decision" aria-labelledby="h-dec" hidden>
+    <h2 id="h-dec">3. Decision</h2>
+    <div id="decision-body"></div>
+  </section>
+
+  <section class="panel" id="receipt" aria-labelledby="h-rec" hidden>
+    <h2 id="h-rec">4. Receipt</h2>
+    <p id="chain" class="chain"></p>
+    <div class="actions"><button id="btn-download">Download receipt (JSON)</button><button id="btn-tamper">Edit one entry and re-check</button></div>
+    <ol id="ledger" class="ledger"></ol>
+  </section>
+</main>
+<footer><p>Built on the official agentic-web runtime (unmodified). Signatures: Ed25519, origin-bound. <span id="build"></span></p></footer>
+</body>
+</html>

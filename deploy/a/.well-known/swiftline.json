@@ -1,0 +1,18 @@
+{
+  "protocol": "swiftline-link/v1",
+  "exports": [
+    {
+      "network": "swiftline_quotes",
+      "front_man": "swiftline_sales",
+      "aliases": [
+        "swiftline_quotes",
+        "swiftline_sales"
+      ],
+      "url": "swiftline_quotes"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

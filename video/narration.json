@@ -1,0 +1,80 @@
+[
+ {
+  "id": "i1",
+  "kind": "still",
+  "img": "img/slide01.png",
+  "text": "Qubro TrustMesh, a padlock for AI agents. A trust layer that runs in your browser, on top of the official Agentic Web runtime, which we never modify.",
+  "dur": 10.463
+ },
+ {
+  "id": "i2",
+  "kind": "still",
+  "img": "img/slide02.png",
+  "text": "Soon, your agent will talk to strangers. Anyone can claim to be a vendor. A reply can hijack your agent. Even the network file is untrusted input.",
+  "dur": 10.207
+ },
+ {
+  "id": "i3",
+  "kind": "still",
+  "img": "img/slide03.png",
+  "text": "TrustMesh does three things. Verify who: a signed file is checked in your browser. Contain what: only five typed fields can reach your agent, and free text is scanned. Prove it: an attack playground, and a benchmark that shows its misses.",
+  "dur": 15.369
+ },
+ {
+  "id": "i4",
+  "kind": "still",
+  "img": "img/slide04.png",
+  "text": "Every request passes six gates, and each step goes into a hash-chained ledger. Ranking is plain code. No model reads vendor text.",
+  "dur": 8.863
+ },
+ {
+  "id": "d1",
+  "kind": "demo",
+  "text": "Here is the procurement desk. We verify three vendors. Swiftline and Harbor check out. Cheapo Cargo copied another site's signature, so it is blocked before its agent ever runs.",
+  "dur": 11.551
+ },
+ {
+  "id": "d2",
+  "kind": "demo",
+  "text": "Swiftline wins at two hundred twenty ringgit, chosen by code from typed fields.",
+  "dur": 5.279
+ },
+ {
+  "id": "d3",
+  "kind": "demo",
+  "text": "But signed does not mean safe. Here, Harbor's reply hides an instruction in the terms field. TrustMesh quarantines it, and the winner stays the same.",
+  "dur": 9.503
+ },
+ {
+  "id": "d4",
+  "kind": "demo",
+  "text": "Edit one ledger entry, and the chain visibly breaks.",
+  "dur": 3.593
+ },
+ {
+  "id": "d5",
+  "kind": "demo",
+  "text": "In the Attack Playground, you can fire your own injection and see which stage stops it.",
+  "dur": 5.257
+ },
+ {
+  "id": "l1",
+  "kind": "still",
+  "img": "img/live.png",
+  "dur": 9.481,
+  "text": "We also ran it live with a real model, Meta Muse Spark 1.2. Both vendors answered in the strict format, and the firewall accepted both."
+ },
+ {
+  "id": "c1",
+  "kind": "still",
+  "img": "img/slide09.png",
+  "text": "We publish the benchmark with the misses. On a test set written before hardening, we catch thirteen of twenty, with no false alarms. The scanner is a second line. The schema lock is the first.",
+  "dur": 11.935
+ },
+ {
+  "id": "c2",
+  "kind": "card",
+  "text": "It is open source under Apache 2.0, and runs on static hosting. Qubro TrustMesh. A padlock for AI agents.",
+  "dur": 8.884
+ }
+]

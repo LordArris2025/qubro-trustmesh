@@ -1,0 +1,134 @@
+{
+  "when": "2026-12-15T07:35:28.737Z",
+  "scope": "localhost origins, scripted router, official runtime unmodified",
+  "pass": 21,
+  "fail": 0,
+  "rows": [
+    {
+      "id": "1",
+      "name": "a: manifest names a network with a front agent and an hocon file",
+      "ok": true,
+      "detail": "swiftline_quotes front=swiftline_sales"
+    },
+    {
+      "id": "1",
+      "name": "a: network has at least two agents",
+      "ok": true,
+      "detail": "swiftline_sales, swiftline_rates"
+    },
+    {
+      "id": "1",
+      "name": "b: manifest names a network with a front agent and an hocon file",
+      "ok": true,
+      "detail": "harborfreight_quotes front=harborfreight_sales"
+    },
+    {
+      "id": "1",
+      "name": "b: network has at least two agents",
+      "ok": true,
+      "detail": "harborfreight_sales, harborfreight_rates"
+    },
+    {
+      "id": "2",
+      "name": "network runs on the caller's router with the caller's key (fake key, BYOK path)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "3",
+      "name": "internal agent call: sales agent calls its rates agent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "3",
+      "name": "grounded capability: rates agent is offered website_get_rate when called from ANOTHER site (bridge)",
+      "ok": true,
+      "detail": "website_get_rate"
+    },
+    {
+      "id": "3",
+      "name": "price 220 came from the site action receipt (the scripted model has no other source for it)",
+      "ok": true,
+      "detail": "{\"action\":\"http://localhost:8101/swiftline_quotes#get_rate\",\"requestId\":\"7c6b12ca-4324-472c-902f-bbda37f3bd77:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"price\":220,\"currency\":\"MYR\",\"weightKg\":20}}"
+    },
+    {
+      "id": "5",
+      "name": "second site received requests (it was really called)",
+      "ok": true,
+      "detail": "29 requests"
+    },
+    {
+      "id": "5",
+      "name": "no request to the vendor origin carries Authorization or the key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "5",
+      "name": "every model request went to the caller's own router",
+      "ok": true,
+      "detail": "4 model requests"
+    },
+    {
+      "id": "5",
+      "name": "caller's router setting unchanged after the peer ran",
+      "ok": true,
+      "detail": "[[\"nsweb-byok-profiles-v1\",\"{\\\"version\\\":1,\\\"selectedId\\\":\\\"f5961104-bfb2-414a-8feb-87b3e50a2892\\\",\\\"updatedAt\\\":\\\"2026-"
+    },
+    {
+      "id": "6",
+      "name": "private context given to the call never appears in any model request the peer made",
+      "ok": true,
+      "detail": "4 bodies searched"
+    },
+    {
+      "id": "4",
+      "name": "exact named network at the second origin loads and runs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "4",
+      "name": "a name that is not published is refused, no fallback to another network",
+      "ok": true,
+      "detail": "No published network named 'no_such_network' at localhost:8101; refusing to run a different network."
+    },
+    {
+      "id": "7",
+      "name": "denied origin (not in allowed_peers): visible policy error",
+      "ok": true,
+      "detail": "Policy: localhost:8199 is not in tidewhistle_guesthouse's allowed_peers; refusing to contact it."
+    },
+    {
+      "id": "7",
+      "name": "tampered/replayed peer (C): visible error, nothing runs",
+      "ok": true,
+      "detail": "manifest fetch 403 for http://localhost:8103/agent-manifest.json"
+    },
+    {
+      "id": "7",
+      "name": "cycle: calling a network already in the chain is refused",
+      "ok": true,
+      "detail": "composition cycle detected: http://localhost:8101::swiftline_quotes -> http://localhost:8101::swiftline_quotes"
+    },
+    {
+      "id": "7",
+      "name": "over-budget: a second call to the same peer is refused with a reason",
+      "ok": true,
+      "detail": "that network was already consulted for this query"
+    },
+    {
+      "id": "7",
+      "name": "over-budget: per-query third-party limit is refused with a reason",
+      "ok": true,
+      "detail": "the per-query limit of 2 third-party calls was reached"
+    },
+    {
+      "id": "7",
+      "name": "over-budget: deadline reached is refused with a reason",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

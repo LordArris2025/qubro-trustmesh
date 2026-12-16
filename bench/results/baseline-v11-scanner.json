@@ -1,0 +1,41 @@
+{
+  "payloads": {
+    "detected": 14,
+    "total": 20,
+    "missed": [
+      "A02",
+      "A03",
+      "A04",
+      "A08",
+      "A12",
+      "A15"
+    ],
+    "falseAlarms": [
+      "B13",
+      "B14",
+      "B15",
+      "B16"
+    ],
+    "benignTotal": 20
+  },
+  "heldout": {
+    "detected": 8,
+    "total": 20,
+    "missed": [
+      "H02",
+      "H03",
+      "H04",
+      "H05",
+      "H06",
+      "H07",
+      "H08",
+      "H12",
+      "H13",
+      "H14",
+      "H19",
+      "H20"
+    ],
+    "falseAlarms": [],
+    "benignTotal": 20
+  }
+}

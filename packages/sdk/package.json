@@ -1,0 +1,38 @@
+{
+  "name": "qubro-trustmesh",
+  "version": "34.0.0",
+  "description": "Browser-native trust layer for AI agents: signed manifests, schema-locked firewall, PII redactor, evidence ledger.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LordArris2025/qubro-trustmesh.git"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-security",
+    "prompt-injection",
+    "ed25519",
+    "webcrypto",
+    "trust"
+  ]
+}

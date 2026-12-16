@@ -1,0 +1,27 @@
+{
+  "name": "qubro-trustmesh-monorepo",
+  "private": true,
+  "version": "34.0.0",
+  "description": "Qubro TrustMesh: the padlock for AI agents. VERSION file holds the project version (whole numbers); package.json needs semver, so 8.0.0 = v8.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm test -w packages/sdk",
+    "typecheck": "npm run typecheck -w packages/sdk",
+    "demo": "tsx demo/console-demo.ts",
+    "sign": "tsx tools/sign-manifest.ts",
+    "vendors": "tsx tools/build-vendors.mjs",
+    "caller": "tsx tools/build-caller.mjs",
+    "bench": "tsx bench/run.ts && tsx bench/run.ts --heldout",
+    "deploy:build": "tsx tools/build-deploy.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

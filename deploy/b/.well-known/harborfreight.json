@@ -1,0 +1,18 @@
+{
+  "protocol": "harborfreight-link/v1",
+  "exports": [
+    {
+      "network": "harborfreight_quotes",
+      "front_man": "harborfreight_sales",
+      "aliases": [
+        "harborfreight_quotes",
+        "harborfreight_sales"
+      ],
+      "url": "harborfreight_quotes"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

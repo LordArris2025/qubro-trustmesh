@@ -1,0 +1,26 @@
+{
+  "trustmesh_version": 1,
+  "origin": "https://qubro-tm-a.vercel.app",
+  "kid": "vercel-2026-12",
+  "alg": "Ed25519",
+  "issued_at": "2026-12-16T04:32:32.316Z",
+  "expires_at": "2027-04-15T04:32:32.316Z",
+  "artifacts": {
+    "agent-manifest.json": {
+      "sha256": "7bfe223e79d414790fb958551d5c1b6697052a6a77382ab5d50a6a9e0ee2ead2",
+      "format": "json",
+      "role": "manifest"
+    },
+    "swiftline_quotes.network.json": {
+      "sha256": "6cbf8c664c91933ecf271e253196fed477a4311f6bedaa86d30c71c7227dbb17",
+      "format": "json",
+      "role": "network"
+    },
+    "links.json": {
+      "sha256": "ed87a3e3b689b3d2071479004847ead204cc7fc62f49a4355df2928a9a3628a9",
+      "format": "json",
+      "role": "links"
+    }
+  },
+  "signature": "9DDLHZz9AJUSHq2-6dyAG6wRR7GVpd4vAaqRepvi0rFkMpwH-vaYIjP_hfv55kFybB4oEkdoCWtam8-C8rYEDg"
+}

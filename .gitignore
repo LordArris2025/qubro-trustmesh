@@ -1,0 +1,20 @@
+node_modules/
+keys/
+*.private.jwk.json
+.DS_Store
+dist/
+day2/work/
+day2/results/
+vendors/build/
+day3/work/
+day3/results/*.log
+caller/build/
+packages/sdk/dist
+deploy/.tmp/
+__pycache__/
+*.pyc
+docs/blueprint/out.html
+
+# personal helper scripts (kept locally, not published)
+sync.sh
+push.sh
