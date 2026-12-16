@@ -4,8 +4,8 @@
       "kid": "vercel-2026-12",
       "alg": "Ed25519",
       "public_key": "AcNe0vfFXEtGEEfnEXzWlgjBVp_j1LWTGlFJXBh6d-Y",
-      "not_before": "2026-12-16T04:32:32.316Z",
-      "not_after": "2027-12-16T04:32:32.316Z"
+      "not_before": "2026-12-16T04:48:08.955Z",
+      "not_after": "2027-12-16T04:48:08.955Z"
     }
   ]
 }

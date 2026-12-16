@@ -1,6 +1,6 @@
 {
   "name": "qubro-trustmesh",
-  "version": "34.0.0",
+  "version": "35.0.0",
   "description": "Browser-native trust layer for AI agents: signed manifests, schema-locked firewall, PII redactor, evidence ledger.",
   "type": "module",
   "main": "dist/index.js",
@@ -33,6 +33,13 @@
     "prompt-injection",
     "ed25519",
     "webcrypto",
-    "trust"
-  ]
+    "trust",
+    "agentic-web",
+    "agent-manifest",
+    "firewall"
+  ],
+  "homepage": "https://github.com/LordArris2025/qubro-trustmesh#readme",
+  "bugs": {
+    "url": "https://github.com/LordArris2025/qubro-trustmesh/issues"
+  }
 }

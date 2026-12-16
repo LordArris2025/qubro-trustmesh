@@ -1,7 +1,10 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v34 is written `34.0.0` there.)
+(`package.json` needs semver, so v35 is written `35.0.0` there.)
+
+## v35 (2026-12-16)
+- npm package page: full README (install, usage, honest limits, link to the repository), homepage, bugs URL and more keywords. Needed before the first `npm publish`.
 
 ## v34 (2026-12-16)
 - Repo tidy before going public: removed the internal opening prompt (Malay) and `legacy_v2/` (old v1/v2 material, including a Malay PDF) so all published material is in English; `sync.sh` and `push.sh` are personal helper scripts and are now git-ignored.
