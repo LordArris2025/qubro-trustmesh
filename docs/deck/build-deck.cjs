@@ -14,11 +14,11 @@ const NAVY = "0B1220", BLUE = "1F4FD8", CYAN = "22D3EE", MUTE = "64748B", RED = 
 const LOGO = path.join(D, "logo.png");
 
 pres.defineSlideMaster({ title: "DARK", background: { color: NAVY },
-  objects: [{ image: { path: LOGO, x: 0.5, y: 5.08, w: 0.28, h: 0.28 } }, { text: { text: "Qubro TrustMesh", options: { x: 0.85, y: 5.1, w: 3, h: 0.25, fontSize: 10, color: "94A3B8", margin: 0 } } }],
+  objects: [{ image: { path: LOGO, altText: "Qubro TrustMesh logo", x: 0.5, y: 5.08, w: 0.28, h: 0.28 } }, { text: { text: "Qubro TrustMesh", options: { x: 0.85, y: 5.1, w: 3, h: 0.25, fontSize: 10, color: "94A3B8", margin: 0 } } }],
   slideNumber: { x: 9.0, y: 5.1, w: 0.5, h: 0.25, fontSize: 10, color: "94A3B8", align: "right" },
   placeholders: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.4, w: 9, h: 0.9, fontSize: 34, bold: true, color: "FFFFFF", valign: "top", margin: 0 }, text: "" } }] });
 pres.defineSlideMaster({ title: "LIGHT", background: { color: "FFFFFF" },
-  objects: [{ image: { path: LOGO, x: 0.5, y: 5.08, w: 0.28, h: 0.28 } }, { text: { text: "Qubro TrustMesh", options: { x: 0.85, y: 5.1, w: 3, h: 0.25, fontSize: 10, color: MUTE, margin: 0 } } }],
+  objects: [{ image: { path: LOGO, altText: "Qubro TrustMesh logo", x: 0.5, y: 5.08, w: 0.28, h: 0.28 } }, { text: { text: "Qubro TrustMesh", options: { x: 0.85, y: 5.1, w: 3, h: 0.25, fontSize: 10, color: MUTE, margin: 0 } } }],
   slideNumber: { x: 9.0, y: 5.1, w: 0.5, h: 0.25, fontSize: 10, color: MUTE, align: "right" },
   placeholders: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.35, w: 9, h: 0.8, fontSize: 32, bold: true, color: NAVY, valign: "top", margin: 0 }, text: "" } }] });
 
@@ -30,7 +30,7 @@ const circle = (s, n, x, y, fill = BLUE) => { s.addShape(pres.shapes.OVAL, { x, 
 // 1 Title
 pres.addSection({ title: "Intro" });
 let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Intro" });
-s.addImage({ path: LOGO, x: 0.7, y: 1.35, w: 1.7, h: 1.7 });
+s.addImage({ path: LOGO, altText: "Qubro TrustMesh logo, a padlock", x: 0.7, y: 1.35, w: 1.7, h: 1.7 });
 txt(s, "Qubro TrustMesh", { x: 2.8, y: 1.3, w: 6.6, h: 0.9, fontSize: 48, bold: true, color: "FFFFFF", valign: "middle" });
 txt(s, "A padlock for AI agents", { x: 2.8, y: 2.2, w: 6.6, h: 0.5, fontSize: 24, color: CYAN });
 txt(s, "Signed identity, a schema-locked reply firewall and a verifiable evidence trail, running in the browser on the official agentic-web runtime.", { x: 2.8, y: 2.85, w: 6.4, h: 0.9, fontSize: 16, color: "CBD5E1" });
@@ -64,7 +64,7 @@ s.addNotes("The caller UI talks to peer sessions directly and passes each raw re
 // 5 Desk screenshot
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "How it works" });
 TITLE(s, "The procurement desk", false);
-s.addImage({ path: path.join(D, "desk.png"), x: 0.5, y: 1.2, w: 3.65, h: 3.95 * 0 + 3.95, sizing: { type: "contain", w: 3.65, h: 3.8 } });
+s.addImage({ path: path.join(D, "desk.png"), altText: "Screenshot of the procurement desk showing verified and blocked vendors", x: 0.5, y: 1.2, w: 3.65, h: 3.95 * 0 + 3.95, sizing: { type: "contain", w: 3.65, h: 3.8 } });
 const callouts = [["A and B verified", "Both pass the gate and return a typed quote."], ["C blocked before it runs", "Its signature belongs to another origin: ORIGIN_MISMATCH."], ["Decision explained", "Swiftline wins at MYR 220. Ranked by code on typed fields."]];
 callouts.forEach((c, i) => { const y = 1.3 + i * 1.2; card(s, 4.6, y, 4.9, 1.05); circle(s, i + 1, 4.8, y + 0.32, i === 1 ? RED : BLUE); txt(s, c[0], { x: 5.4, y: y + 0.15, w: 3.9, h: 0.35, fontSize: 16, bold: true, color: NAVY }); txt(s, c[1], { x: 5.4, y: y + 0.52, w: 3.9, h: 0.45, fontSize: 13, color: "334155", valign: "top" }); });
 s.addNotes("Real screenshot of the desk in demo mode, with a scripted vendor model. A live key is the visitor's own.");
@@ -100,7 +100,7 @@ s.addNotes("Live in the Playground: type your own injection and watch which stag
 // 8 Playground
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Proof" });
 TITLE(s, "Attack Playground: try to break it", false);
-s.addImage({ path: path.join(D, "playground.png"), x: 0.5, y: 1.3, w: 5.6, h: 3.1 });
+s.addImage({ path: path.join(D, "playground.png"), altText: "Screenshot of the Attack Playground blocking a payload at stage 3", x: 0.5, y: 1.3, w: 5.6, h: 3.1 });
 const pg = [["Pick or paste a payload", "20 attacks and 20 honest replies as presets."], ["Four stages light up", "See exactly where, and which rule fired."], ["Run the benchmark", "Both sets, in the browser, misses highlighted."]];
 pg.forEach((c, i) => { const y = 1.3 + i * 1.05; txt(s, c[0], { x: 6.4, y, w: 3.1, h: 0.35, fontSize: 15, bold: true, color: NAVY }); txt(s, c[1], { x: 6.4, y: y + 0.38, w: 3.1, h: 0.55, fontSize: 13, color: "334155", valign: "top" }); });
 s.addNotes("Judges can type any payload. The benchmark runs the same code as npm run bench, so the numbers match.");
@@ -135,7 +135,7 @@ s.addNotes("The guarded fetch intercepts the runtime's manifest fetches and retu
 
 // 12 Close
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Honest status" });
-s.addImage({ path: LOGO, x: 0.7, y: 1.4, w: 1.3, h: 1.3 });
+s.addImage({ path: LOGO, altText: "Qubro TrustMesh logo, a padlock", x: 0.7, y: 1.4, w: 1.3, h: 1.3 });
 txt(s, "A padlock for AI agents", { x: 2.4, y: 1.4, w: 7, h: 0.8, fontSize: 36, bold: true, color: "FFFFFF", valign: "middle" });
 txt(s, "Qubro TrustMesh", { x: 2.4, y: 2.2, w: 7, h: 0.5, fontSize: 20, color: CYAN });
 txt(s, "github.com/LordArris2025/qubro-trustmesh", { x: 0.7, y: 3.5, w: 8.6, h: 0.4, fontSize: 18, color: "FFFFFF" });

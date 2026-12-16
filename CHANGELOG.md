@@ -1,7 +1,13 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v36 is written `36.0.0` there.)
+(`package.json` needs semver, so v38 is written `38.0.0` there.)
+
+## v38 (2026-12-16)
+- Added a 2-page judges guide PDF (`docs/Qubro_TrustMesh_Judges_Guide.pdf`, source in `docs/judges-guide/`): Stage 1 checklist with where each item is, a 2-minute test, an architecture diagram, evidence per judging criterion, honest limits. It is the first file in the judges pack.
+
+## v37 (2026-12-16)
+- Deck: images now have proper alt text (the file used to carry local build paths as alt text). Deck rebuilt. A judges pack zip (PDF, slides, benchmark report, spec-check result, read-me) is made for the Devpost file upload; it is not stored in the repo.
 
 ## v36 (2026-12-16)
 - SDK published to npm as `qubro-trustmesh@35.0.0` (the registry also lists an automatic placeholder `0.0.0-stage`). Devpost text and README link the package. The SDK package itself stays at 35.0.0 (no SDK code changed since); the repo version is 36.
