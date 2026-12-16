@@ -26,6 +26,8 @@ Each vendor has one grounded capability, a registered site action `get_rate` tha
 
 Demo video (under 2 minutes): https://youtu.be/HIfaf7kgPqc
 
+The SDK is on npm: `npm install qubro-trustmesh` (https://www.npmjs.com/package/qubro-trustmesh).
+
 ## Quick start
 
 ```bash

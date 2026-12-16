@@ -3,8 +3,8 @@
   "origin": "https://qubro-tm-b.vercel.app",
   "kid": "vercel-2026-12",
   "alg": "Ed25519",
-  "issued_at": "2026-12-16T04:48:09.468Z",
-  "expires_at": "2027-04-15T04:48:09.468Z",
+  "issued_at": "2026-12-16T08:48:22.253Z",
+  "expires_at": "2027-04-15T08:48:22.253Z",
   "artifacts": {
     "agent-manifest.json": {
       "sha256": "3eee03fef3a8f05a3e2a25918940c802cb1b3c4468e817bf69c9d1b9dbb334eb",
@@ -22,5 +22,5 @@
       "role": "links"
     }
   },
-  "signature": "ivDW3SaDsfSFNW7smbw4k364mzePsKAd94BFyRvfPkWrXqIsWDJx9Lu8JANXMg3uWQ0QsfPnZRmOjr7Q3FDSCA"
+  "signature": "nHZgYZdILeGhlHwoRXK1Y0MSKMrmhut6kzPWphkfrE2xChSDkfTh0dpuBAxKw39rmbRQcP3sE_bO7xP7QJZpCA"
 }

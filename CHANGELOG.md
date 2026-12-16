@@ -1,7 +1,10 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v35 is written `35.0.0` there.)
+(`package.json` needs semver, so v36 is written `36.0.0` there.)
+
+## v36 (2026-12-16)
+- SDK published to npm as `qubro-trustmesh@35.0.0` (the registry also lists an automatic placeholder `0.0.0-stage`). Devpost text and README link the package. The SDK package itself stays at 35.0.0 (no SDK code changed since); the repo version is 36.
 
 ## v35 (2026-12-16)
 - npm package page: full README (install, usage, honest limits, link to the repository), homepage, bugs URL and more keywords. Needed before the first `npm publish`.

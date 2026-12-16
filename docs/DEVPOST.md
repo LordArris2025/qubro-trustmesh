@@ -40,7 +40,7 @@ TypeScript, WebCrypto only, no runtime dependencies, Apache-2.0. A small SDK (ve
 The idea began as a design document. All the code, the sites, the tests, the benchmark and the deployment were written during the Submission Period (December 2026) by one developer. CONFIRM this sentence is true for you.
 
 ## Tools shared with the community
-- The SDK is open source under Apache-2.0 and can be dropped into any agentic site: https://www.npmjs.com/package/qubro-trustmesh (CONFIRM: only keep this line if you published it).
+- The SDK is open source under Apache-2.0 and can be dropped into any agentic site: install it with `npm install qubro-trustmesh` (https://www.npmjs.com/package/qubro-trustmesh).
 - A signer command-line tool for any site that uses the official manifest.
 - The benchmark corpora (two labelled sets of attacks and honest replies), so other projects can measure their own defenses.
 
@@ -92,6 +92,6 @@ Public files: https://qubro-tm-a.vercel.app/agent-manifest.json , https://qubro-
 
 ## CONFIRM before submitting
 1. "Built during the Submission Period": true for you?
-2. npm: publish `qubro-trustmesh` or delete that line.
+2. npm: published as qubro-trustmesh 35.0.0 (done).
 3. Real-key test: done with muse-spark-1.2 (confirmed in the panel badge).
 4. Repo is Public, video is Public on YouTube.
