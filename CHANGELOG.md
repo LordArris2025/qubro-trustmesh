@@ -1,7 +1,10 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v39 is written `39.0.0` there.)
+(`package.json` needs semver, so v40 is written `40.0.0` there.)
+
+## v40 (2026-12-17)
+- Added `tools/semak.sh`: one command (`bash tools/semak.sh`) that downloads the public GitHub repo, runs `oaw_check.py` on that copy with live URL and YouTube checks, then runs `check-live`. `oaw_check.py` now also exits 1 when a URL check fails.
 
 ## v39 (2026-12-17)
 - Added `tools/oaw_check.py`, a read-only pre-flight checker for this challenge (standard library only). It reports a Stage 1 pass/fail gate (14 checks taken from the official rules), a simulated Stage 2 score for the four criteria with the evidence found, and a list of things only a human can check (video length, public YouTube, entrant voice, live site). Run: `python3 -I tools/oaw_check.py . --why`. Optional `--check-urls`. Tests: `python3 -I tools/test_oaw_check.py`. A full score only means every scannable sign is present; it does not predict the judges' result.

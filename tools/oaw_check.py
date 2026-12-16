@@ -9,7 +9,8 @@ It mirrors how the official rules judge an entry (rules sections 4 to 6):
      Quality of the Idea. A point means "a scan can see it", not "the judges will love it". The real panel may use humans.
   3. MANUAL list: what no scan can know (video length and content, public YouTube, live link really works ...).
 
-Usage:   python3 -I tools/oaw_check.py [folder] [--card] [--why] [--check-urls] [--json out.json]
+Usage:   bash tools/semak.sh   (one command: clones the public repo, runs everything)
+         python3 -I tools/oaw_check.py [folder] [--card] [--why] [--check-urls] [--json out.json]
 Exit code 1 when any Stage 1 check fails.
 """
 import json, os, re, sys, subprocess, tempfile, urllib.request, urllib.error
@@ -189,4 +190,4 @@ print("\n".join(out))
 if "--json" in sys.argv:
     path = sys.argv[sys.argv.index("--json") + 1]
     json.dump({"stage1": [dict(id=i, ok=bool(ok), title=t, detail=d) for i, ok, t, d in S1], "stage2": {c: {"got": a, "max": b} for c, (a, b) in tot.items()}, "manual": MANUAL}, open(path, "w"), indent=1)
-sys.exit(1 if fails else 0)
+sys.exit(1 if fails or any(not x[0] for x in URLCHK) else 0)

@@ -50,7 +50,7 @@ Never commit or publish files in `keys/`. They are git-ignored.
 
 Hosting note: the sidecar `agent-manifest.sig.json` and `/.well-known/trustmesh-keys.json` must be served with CORS (`Access-Control-Allow-Origin: *`), otherwise browsers hide them and the peer is blocked.
 
-Pre-flight check against the challenge rules (read-only, Python standard library only): `python3 -I tools/oaw_check.py . --why`. It prints a Stage 1 pass/fail gate, a simulated Stage 2 score with the evidence found, and a list of items that need a human.
+Pre-flight check against the challenge rules, one command: `bash tools/semak.sh` (downloads the public repo and checks that copy, then the live sites). Or only the scan: `python3 -I tools/oaw_check.py . --why`. It prints a Stage 1 pass/fail gate, a simulated Stage 2 score with the evidence found, and a list of items that need a human.
 
 ## Use
 
