@@ -140,7 +140,7 @@ s2(Q, 5, any(re.search(r"threat|untrusted|attack", t, re.I) for t in docs_text.v
 s2(Q, 5, "held-out" in readme.lower() and "13/20" in readme, "Honest, held-out evidence instead of a tuned number")
 s2(Q, 5, "does not do" in readme.lower() or "limits" in readme.lower(), "Limits stated in the README")
 s2(Q, 5, any(exists("docs", n) for n in os.listdir(p("docs")) if n.endswith(".pdf")) if exists("docs") else False, "Design document with architecture and risks")
-s2(Q, 5, len(sites) >= 3 and exists("deploy", "desk", "demo-llm.js") and exists("docs", "VIDEO_SCRIPT.md"), "A concrete demo that shows the idea in under two minutes")
+s2(Q, 5, len(sites) >= 3 and exists("deploy", "desk", "demo-llm.js") and bool(YOUTUBE.search(readme)), "A concrete demo that shows the idea in under two minutes")
 
 MANUAL += [
     "Run the OFFICIAL Stage 1 script on the live desk: bash tools/semak.sh (step 4). It is what the judges run, and it must end with 'Result: PASS'.",

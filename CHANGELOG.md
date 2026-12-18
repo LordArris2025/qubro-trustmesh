@@ -1,7 +1,10 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v44 is written `44.0.0` there.)
+(`package.json` needs semver, so v45 is written `45.0.0` there.)
+
+## v45 (2026-12-18)
+- Tidy: removed `docs/VIDEO_SCRIPT.md` (the video is published on YouTube). `tools/oaw_check.py` no longer looks for it.
 
 ## v44 (2026-12-18)
 - Tidy: removed the `video/` folder (demo video build scripts; the finished video is on YouTube) and the old `docs/Qubro_TrustMesh_v4_Blueprint.pdf` (the v5 blueprint replaces it). README, HANDOVER, the video script and `tools/oaw_check.py` no longer refer to them. Older changelog entries still name `video/` as it was at the time.
