@@ -1,7 +1,10 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v42 is written `42.0.0` there.)
+(`package.json` needs semver, so v43 is written `43.0.0` there.)
+
+## v43 (2026-12-18)
+- Fix: the blueprint's sprint status table (Table 8) was out of date (D6 "live URL pending", D7 "not started"). It now shows D6 done and D7 submitted, with the live run of the organisers' script still to confirm. Blueprint PDF and judges pack rebuilt.
 
 ## v42 (2026-12-18)
 - Documents brought up to date with v41: README, `docs/DEVPOST.md`, judges guide PDF, blueprint PDF and slides now mention the desk's site action `verify_vendor` and that the organisers' Stage 1 script passes on local copies of the desk and the three vendor sites. They do not claim a live-URL result; run `bash tools/semak.sh` for that. Judges pack rebuilt.

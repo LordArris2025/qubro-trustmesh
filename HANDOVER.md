@@ -16,7 +16,7 @@
 1. v1 proposal -> v2 blueprint (PDF, EN + BM) written without reading the official spec.
 2. This session: read the official spec and reference runtime (`cognizant-ai-labs/agentic-web`), found the v2 assumptions did not match (see section 4), the user approved the redesign, then built the SDK, signer CLI, demo, tests, and a new 15-page blueprint PDF (v4).
 
-## 3. Current state (v42)
+## 3. Current state (v43)
 **LIVE (15 Dec 2026, v20):** four Vercel projects from this repo: desk https://qubro-tm-desk.vercel.app, vendors https://qubro-tm-a.vercel.app, https://qubro-tm-b.vercel.app, https://qubro-tm-c.vercel.app (roots `deploy/desk|a|b|c`). `check-live` ALL PASS 13/13 (CORS ok, A and B trusted 90, C blocked ORIGIN_MISMATCH). Repo is still Private: make Public before Devpost.
 **Official Stage 1 script (v41):** judges run `node conformance/check_site.mjs <url>` (cognizant-ai-labs/agentic-web, needs Node 22 + Chrome). It FAILED the desk before v41 (N10 no grounded capability, P1 demo router pinned on the visible panel). Fixed: desk site action `verify_vendor` + stock runtime panel (hidden second runtime for demo vendor calls). Local copies of desk, A, B, C PASS. `bash tools/semak.sh` runs it on the live desk. Re-run it after EVERY deploy change.
 **Spec checks (v22):** `node day6/spec-checks.mjs` 21/21 pass (localhost, scripted router, official runtime unmodified); NOT run on the public URLs, check 2 real key untested.
