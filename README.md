@@ -2,7 +2,13 @@
 
 # Qubro TrustMesh
 
-> **Stage 1 check:** the organisers' script `node conformance/check_site.mjs <site url>` ends with `Result: PASS` on our live procurement desk (https://qubro-tm-desk.vercel.app/, run on 18 Dec 2026) and on local copies of vendor sites A, B and C. The only warning is that the desk reads a partner's public manifest before asking the visitor (the partner's network still runs only after consent). The one real-model request was skipped because no key was set. Run it yourself: `node conformance/check_site.mjs https://qubro-tm-desk.vercel.app/`.
+> **Stage 1 check:** the organisers' script `node conformance/check_site.mjs <site url>` ends with `Result: PASS` on our live procurement desk (https://qubro-tm-desk.vercel.app/, run on 18 Dec 2026) and on local copies of vendor sites A, B and C. The only warning is that the desk reads a partner's public manifest before asking the visitor (the partner's network still runs only after consent). The one real-model request was skipped because no key was set. Run it yourself: `node conformance/check_site.mjs https://qubro-tm-desk.vercel.app/`. Evidence: the three screenshots below and in [`docs/screenshots`](docs/screenshots) (`stage1-script-1` to `3`), and page 3 of the [judges guide](docs/Qubro_TrustMesh_Judges_Guide.pdf).
+
+> **Judges:** start with the [judges guide (PDF, 3 pages)](docs/Qubro_TrustMesh_Judges_Guide.pdf): Stage 1 checklist, a 2-minute test, evidence per criterion, honest limits.
+
+<p align="center"><img src="docs/screenshots/stage1-script-1-start.png" width="31%" alt="Organisers' Stage 1 script: start of the run on the live desk"> <img src="docs/screenshots/stage1-script-2-checks.png" width="31%" alt="Organisers' Stage 1 script: checks S1 to N5, all PASS"> <img src="docs/screenshots/stage1-script-3-result.png" width="31%" alt="Organisers' Stage 1 script: checks N10 to P6 and Result: PASS"></p>
+
+<sub>Checks N6 to N9 fall between the second and third picture. The run is from 18 Dec 2026 on https://qubro-tm-desk.vercel.app/.</sub>
 
 **A padlock for AI agents.** A browser-native trust layer for agentic websites: check who a peer agent is before it runs, and contain what it sends back. Static hosting only, no backend. It drops into the [`agentic-web`](https://github.com/cognizant-ai-labs/agentic-web) runtime through a guarded `fetch`, and the runtime itself is not modified.
 

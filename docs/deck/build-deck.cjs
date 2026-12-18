@@ -116,6 +116,14 @@ txt(s, "held-out detection, 0 false alarms on honest replies", { x: 6.25, y: 2.3
 txt(s, "Tuned-set 20/20 proves little: the rules were written while looking at it. Both sets were written by the scanner's author, so treat 13/20 as an upper bound.", { x: 6.25, y: 3.1, w: 3.0, h: 1.6, fontSize: 12, color: "334155", valign: "top" });
 s.addNotes("Quote 13 out of 20, not 20 out of 20. Misses left on purpose: paraphrases without trigger words, ROT13, one-time-code request, asking for the buyer's budget, and others listed in bench/README.md.");
 
+// 9b Official Stage 1 script
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Proof" });
+TITLE(s, "Organisers' Stage 1 script: PASS", false);
+s.addImage({ path: path.join(D, "stage1.png"), altText: "Terminal output of the organisers' conformance script on the live desk ending with Result: PASS", x: 0.5, y: 1.3, w: 5.8, h: 2.95 });
+const st1 = [["Run on the live site", "node conformance/check_site.mjs on qubro-tm-desk.vercel.app, 18 Dec 2026."], ["Grounded capability", "N10 and P3 pass with the site action verify_vendor."], ["One WARN, one skip", "P5: a partner manifest is read before asking. No key set, so the real-model request was skipped."]];
+st1.forEach((c, i) => { const y = 1.3 + i * 1.05; txt(s, c[0], { x: 6.6, y, w: 2.9, h: 0.35, fontSize: 15, bold: true, color: NAVY }); txt(s, c[1], { x: 6.6, y: y + 0.38, w: 2.9, h: 0.62, fontSize: 12, color: "334155", valign: "top" }); });
+s.addNotes("The judges run the same script in Stage 1. Result: PASS on the live desk.");
+
 // 10 Honest limits
 pres.addSection({ title: "Honest status" });
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Honest status" });

@@ -1,7 +1,19 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v46 is written `46.0.0` there.)
+(`package.json` needs semver, so v50 is written `50.0.0` there.)
+
+## v50 (2026-12-18)
+- README: the three Stage 1 script screenshots are now shown inline at the top, with a pointer to the judges guide. Documents checked for consistency: README, `docs/DEVPOST.md`, judges guide (page 3), blueprint (page 17), slides (slide 10) and the judges pack all state the same Stage 1 result.
+
+## v49 (2026-12-18)
+- `docs/DEVPOST.md`: the Stage 1 paragraph now says where the screenshots are (gallery, `docs/screenshots/stage1-script-*.png`, page 3 of the judges guide).
+
+## v48 (2026-12-18)
+- The Stage 1 script screenshots are now inside the documents: judges guide (new page 3, so 3 pages), blueprint (new page 17 with Figures 10 and 11, so 17 pages) and the slides (new slide 10, so 13 slides). Judges pack rebuilt.
+
+## v47 (2026-12-18)
+- Added three terminal screenshots of the organisers' Stage 1 script run on the live desk (`docs/screenshots/stage1-script-*.png`, 18 Dec 2026, Result: PASS) and linked them from the README. Checks N6 to N9 are not visible in the pictures (they fall between the second and third); the result line and N10 to P6 are.
 
 ## v46 (2026-12-18)
 - The Stage 1 conformance result (organisers' `conformance/check_site.mjs`) is stated at the top of the README, `docs/DEVPOST.md` and the judges guide: PASS on the live desk (run with `tools/semak.sh` on 18 Dec 2026, v45 deployment; only warning P5) and on local copies of vendors A, B and C. The real-model request was skipped (no key set).

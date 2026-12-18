@@ -1,7 +1,7 @@
 from diagrams_v3 import *
 CSS=open('style.css').read()
 VER="v5"
-TOTAL=16
+TOTAL=17
 LOGO="../../brand/logo.svg"
 def page(n,title,eyebrow,body,foot=True):
     f=f'<div class="foot"><span><img src="{LOGO}" height="11" style="vertical-align:-2px"> Qubro TrustMesh · {VER} Technical Blueprint</span><span>{n:02d}</span></div>' if foot else ''
@@ -283,6 +283,11 @@ f'''<p class="lead">Everything marked built, verified or measured was run betwee
 <table><tr><th style="width:42%">Item</th><th style="width:14%">State</th><th>Evidence</th></tr>{sr}</table>
 <div class="callout green" style="margin-top:12px"><b>Decision made on demo numbers.</b> The scorer computes Vendor A = 99 and Vendor B = 89 in the console demo (v2 showed 96 and 92); the browser desk shows 90 for both because the demo has no endorsement. Real scorer output is used everywhere.</div>
 <div class="callout" style="margin-top:8px"><b>Scope reminder.</b> Scores, verdicts, rule ids and benchmark figures in this document are real output of the code in the repository. Latency has not been measured. Other projects also work on agent trust, so this is not a claim of being first or complete.</div>'''))
+
+P.append(page(17,"Evidence: organisers' Stage 1 script","15 · Run on the live desk, 18 Dec 2026",
+'''<p class="lead">Terminal output of <code>node conformance/check_site.mjs https://qubro-tm-desk.vercel.app/</code> from the official agentic-web repository. It ends with <b>Result: PASS</b>. One WARN (P5): the desk reads a partner's public manifest before asking the visitor. The real-model request was skipped because no key was set.</p>
+<div class="card"><img src="../screenshots/stage1-script-2-checks.png" style="width:100%"></div><div class="cap">Figure 10 — Checks S1 to N5: published files, CORS, manifest, network</div>
+<div class="card" style="margin-top:8px"><img src="../screenshots/stage1-script-3-result.png" style="width:100%"></div><div class="cap">Figure 11 — Checks N10 to P6 and the result (N6 to N9 fall between the two pictures)</div>'''))
 
 html=f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(P)}</body></html>'
 assert len(P)==TOTAL,len(P)

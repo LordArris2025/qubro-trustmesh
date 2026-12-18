@@ -16,7 +16,7 @@
 1. v1 proposal -> v2 blueprint (PDF, EN + BM) written without reading the official spec.
 2. This session: read the official spec and reference runtime (`cognizant-ai-labs/agentic-web`), found the v2 assumptions did not match (see section 4), the user approved the redesign, then built the SDK, signer CLI, demo, tests, and a new 15-page blueprint PDF (v4).
 
-## 3. Current state (v46)
+## 3. Current state (v50)
 **LIVE (15 Dec 2026, v20):** four Vercel projects from this repo: desk https://qubro-tm-desk.vercel.app, vendors https://qubro-tm-a.vercel.app, https://qubro-tm-b.vercel.app, https://qubro-tm-c.vercel.app (roots `deploy/desk|a|b|c`). `check-live` ALL PASS 13/13 (CORS ok, A and B trusted 90, C blocked ORIGIN_MISMATCH). Repo is still Private: make Public before Devpost.
 **Official Stage 1 script (v41):** judges run `node conformance/check_site.mjs <url>` (cognizant-ai-labs/agentic-web, needs Node 22 + Chrome). It FAILED the desk before v41 (N10 no grounded capability, P1 demo router pinned on the visible panel). Fixed: desk site action `verify_vendor` + stock runtime panel (hidden second runtime for demo vendor calls). Live desk PASS (semak.sh, 18 Dec 2026, v45 deploy; only WARN P5); local copies of A, B, C PASS. `bash tools/semak.sh` runs it on the live desk. Re-run it after EVERY deploy change.
 **Spec checks (v22):** `node day6/spec-checks.mjs` 21/21 pass (localhost, scripted router, official runtime unmodified); NOT run on the public URLs, check 2 real key untested.
@@ -28,7 +28,7 @@
 - All 5 official example network definitions scan clean (no false alarms).
 - `demo/console-demo.ts`: A 99 (endorsed), B 89, C 0 (`ORIGIN_MISMATCH`), rogue reply quarantined at stage 3, edited ledger detected.
 - A bug was found and fixed: concurrent ledger appends shared a sequence number (appends are now serialised).
-- `docs/Qubro_TrustMesh_v5_Blueprint.pdf` (16 pages, English). Rebuild: `docs/blueprint/build.sh` (python3 + playwright/chromium, fonts Inter + DejaVu).
+- `docs/Qubro_TrustMesh_v5_Blueprint.pdf` (17 pages, English). Rebuild: `docs/blueprint/build.sh` (python3 + playwright/chromium, fonts Inter + DejaVu).
 
 **Day 2 (13 Dec 2026), proven in real Chromium, details in `day2/RESULTS.md`:**
 - Guarded `fetch()` on the **unmodified official runtime**: honest signed peer loads; unsigned, tampered, wrong-origin and signed-but-injected peers get HTTP 403 and their model never runs. Control run without TrustMesh loads the rogue peer.
