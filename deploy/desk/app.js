@@ -18,14 +18,24 @@ const TM = window.TrustMesh;
 
 // 1) Install the guard BEFORE the runtime is imported. The runtime is not modified.
 const guard = TM.installTrustMesh({ passthroughOrigins: pass });
+globalThis.__tmGuard = guard; // read by the site action website_verify_vendor (site-actions.js)
+globalThis.__tmAllowedPeers = cfg.vendors.map((v) => new URL(v.url).origin);
 if (MODE === "demo") installDemoLlm();
 
 const base = new URL("./", location.href).href;
 const { boot, ChatMessageType } = await import("./runtime/index.js");
 const bootOpts = { originUrl: base, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", base).href };
-if (MODE === "demo") Object.assign(bootOpts, { byokKey: "demo-key", router: DEMO_ROUTER, model: "demo-model" });
-const { engine } = await boot("#agent-app", bootOpts);
-const allowRouter = () => { for (const r of [engine.routerOverride, engine.byokRouter]) { try { if (r) { const o = new URL(r).origin; if (!pass.includes(o)) pass.push(o); } } catch {} } };
+// The visible runtime panel is the stock one: a visitor's own key goes to the published router, and the desk
+// agent answers there (it can call website_verify_vendor). Demo mode must not replace this panel's router.
+const { engine: panelEngine } = await boot("#agent-app", bootOpts);
+let engine = panelEngine;
+if (MODE === "demo") {
+  // Demo vendor calls use their own hidden runtime instance wired to the in-page scripted model.
+  const hidden = Object.assign(document.createElement("div"), { id: "demo-runtime", hidden: true });
+  document.body.append(hidden);
+  ({ engine } = await boot("#demo-runtime", { ...bootOpts, byokKey: "demo-key", router: DEMO_ROUTER, model: "demo-model" }));
+}
+const allowRouter = () => { for (const r of [engine.routerOverride, engine.byokRouter, panelEngine.routerOverride, panelEngine.byokRouter]) { try { if (r) { const o = new URL(r).origin; if (!pass.includes(o)) pass.push(o); } } catch {} } };
 allowRouter();
 
 // ---- state

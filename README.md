@@ -22,7 +22,7 @@ Quote the held-out figure. The rules were tuned while looking at the first set, 
 
 Procurement desk and Attack Playground: https://qubro-tm-desk.vercel.app . Vendor sites (official `agent-manifest.json`, two-agent network, signed): https://qubro-tm-a.vercel.app , https://qubro-tm-b.vercel.app , and a rogue one that replays a signature, https://qubro-tm-c.vercel.app . The demo mode needs no AI key (it uses a scripted vendor model); the Live mode takes your own key, kept in the browser.
 
-Each vendor has one grounded capability, a registered site action `get_rate` that computes the price in code, also shared with other agent sites through the official action bridge. `node day6/spec-checks.mjs` runs the seven interoperability checks of the specification against these vendors (21 checks, localhost, scripted router, unmodified runtime).
+Each vendor has one grounded capability, a registered site action `get_rate` that computes the price in code, also shared with other agent sites through the official action bridge. `node day6/spec-checks.mjs` runs the seven interoperability checks of the specification against these vendors (21 checks, localhost, scripted router, unmodified runtime). The desk's own agent has a grounded site action `verify_vendor` (TrustMesh verification of one allowed vendor). We also ran the organisers' Stage 1 conformance script (`conformance/check_site.mjs` from cognizant-ai-labs/agentic-web) on local copies of the procurement desk and the three vendor sites: all four pass.
 
 Demo video (under 2 minutes): https://youtu.be/HIfaf7kgPqc
 
@@ -50,7 +50,7 @@ Never commit or publish files in `keys/`. They are git-ignored.
 
 Hosting note: the sidecar `agent-manifest.sig.json` and `/.well-known/trustmesh-keys.json` must be served with CORS (`Access-Control-Allow-Origin: *`), otherwise browsers hide them and the peer is blocked.
 
-Pre-flight check against the challenge rules, one command: `bash tools/semak.sh` (downloads the public repo and checks that copy, then the live sites). Or only the scan: `python3 -I tools/oaw_check.py . --why`. It prints a Stage 1 pass/fail gate, a simulated Stage 2 score with the evidence found, and a list of items that need a human.
+Stage 1 is judged with the organisers' script, `node conformance/check_site.mjs <site url>` from the official repo; `tools/semak.sh` runs it for you. Pre-flight check against the challenge rules, one command: `bash tools/semak.sh` (downloads the public repo and checks that copy, then the live sites). Or only the scan: `python3 -I tools/oaw_check.py . --why`. It prints a Stage 1 pass/fail gate, a simulated Stage 2 score with the evidence found, and a list of items that need a human.
 
 ## Use
 

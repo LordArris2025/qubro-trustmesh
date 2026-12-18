@@ -49,7 +49,7 @@ P.append(page(2,"Executive summary","01 · Overview",f'''
 # 3 spec alignment
 conf=[("Publish a two-agent network + manifest from an ordinary HTTPS host","Three signed vendor sites + desk, one folder per Vercel project","Day 3–6",tag("built and live on Vercel","g")),
 ("Run it with the default router (and BYOK if offered)","Official runtime; demo mode uses a scripted vendor model","Day 4, 6",tag("fake key on the caller router; real key tested with a third-party router (Meta Muse Spark 1.2)","a")),
-("Call an internal agent + one grounded capability (MCP or local action)","Sales agent calls its rates agent; the rates agent calls the registered site action get_rate (price computed by code), also when called from another site through the official bridge","Day 6",tag("verified in Chromium, scripted model","g")),
+("Call an internal agent + one grounded capability (MCP or local action)","Sales agent calls its rates agent; the rates agent calls the registered site action get_rate (price computed by code), also when called from another site through the official bridge. The desk agent has its own site action, verify_vendor","Day 6",tag("verified in Chromium, scripted model","g")),
 ("After approval, load a named network from a second origin and run it locally","Official runtime + TrustMesh guarded fetch","Day 2",tag("verified in Chromium","g")),
 ("Second site never receives the user key or changes the router","Official runtime","Day 2, 6",tag("verified on our vendors, localhost","g")),
 ("Private context absent at the peer unless a field is allowed","Official runtime (sly_data) + TrustMesh egress redaction","Day 2, 4, 6",tag("verified: secret never in a peer model request","g")),
@@ -263,7 +263,7 @@ cp=''.join(f'<div class="tile"><b style="color:{c}">{t}</b><span><b>{n}.</b> {d}
 P.append(page(15,"Demo &amp; submission","13 · Winning the room",
 D(demo_timeline(),"Figure 9 — Two-minute demo script, to scale")+f'<div class="grid2">{cp}</div>'+
 '''<h2>Submission checklist</h2><div class="grid2"><ul style="list-style:'☑  ';margin-left:18px"><li>Open-source repo, English README, licence</li><li>Attack Playground and benchmark with misses disclosed</li><li>Signed vendor sites and procurement desk built</li><li>Zero-key demo mode</li></ul>
-<ul style="list-style:'☐  ';margin-left:18px"><li>Public URL live and checked (<code>check-live</code> all pass)</li><li>Grounded site action added; 21 spec checks pass locally</li><li>Real model tested against the JSON-only contract (Muse Spark 1.2, one model family)</li><li>YouTube video under 2:00; Devpost text and screenshots</li></ul></div>'''))
+<ul style="list-style:'☐  ';margin-left:18px"><li>Public URL live and checked (<code>check-live</code> all pass)</li><li>Grounded site action added; 21 spec checks pass locally; organisers' Stage 1 script passes on local copies of all four sites</li><li>Real model tested against the JSON-only contract (Muse Spark 1.2, one model family)</li><li>YouTube video under 2:00; Devpost text and screenshots</li></ul></div>'''))
 
 # 15 status
 st=[("SDK modules (canonical, sign, verifier, scorer, guard, redactor, ledger, facade, guarded fetch, bench)",tag("built","g"),"83 unit tests passing, typecheck clean, 0 production vulnerabilities (npm audit)"),
@@ -274,7 +274,8 @@ st=[("SDK modules (canonical, sign, verifier, scorer, guard, redactor, ledger, f
 ("Benchmark",tag("measured","g"),"13/20 held-out, 0 false alarms; 20/20 tuned set (not a fair figure)"),
 ("Public deployment on Vercel",tag("verified","g"),"4 sites live; check-live 13 of 13 pass (CORS, A and B trusted, C blocked)"),
 ("Real model follows the JSON-only contract",tag("tested on one model","a"),"Muse Spark 1.2: 10 of 10 valid in a terminal probe, and a full browser run on the public desk; other models untested"),
-("Grounded capability (registered site action), spec check 3",tag("verified locally","g"),"get_rate on every vendor, shared via bridge; 39 + 21 checks; real model use shown for Muse Spark 1.2 in Live mode"),
+("Grounded capability (registered site action), spec check 3",tag("verified locally","g"),"get_rate on every vendor, shared via bridge; verify_vendor on the desk; 39 + 21 checks; real model use shown for Muse Spark 1.2 in Live mode"),
+("Organisers' Stage 1 script",tag("local copies pass","g"),"conformance/check_site.mjs: desk and vendors A, B, C pass on localhost; run it on the live URLs with tools/semak.sh"),
 ("Official checks on public URLs; nested peers; pizza example (IPv6)",tag("not run","r"),"21 spec checks pass on localhost only")]
 sr=''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a,b,c in st)
 P.append(page(16,"Build status &amp; evidence","14 · What is real today",

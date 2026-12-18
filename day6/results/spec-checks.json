@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-15T07:35:28.737Z",
+  "when": "2026-12-18T04:16:33.921Z",
   "scope": "localhost origins, scripted router, official runtime unmodified",
   "pass": 21,
   "fail": 0,
@@ -50,7 +50,7 @@
       "id": "3",
       "name": "price 220 came from the site action receipt (the scripted model has no other source for it)",
       "ok": true,
-      "detail": "{\"action\":\"http://localhost:8101/swiftline_quotes#get_rate\",\"requestId\":\"7c6b12ca-4324-472c-902f-bbda37f3bd77:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"price\":220,\"currency\":\"MYR\",\"weightKg\":20}}"
+      "detail": "{\"action\":\"http://localhost:8101/swiftline_quotes#get_rate\",\"requestId\":\"743c4ec1-d313-450e-a1c4-360ea96713eb:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"price\":220,\"currency\":\"MYR\",\"weightKg\":20}}"
     },
     {
       "id": "5",
@@ -74,7 +74,7 @@
       "id": "5",
       "name": "caller's router setting unchanged after the peer ran",
       "ok": true,
-      "detail": "[[\"nsweb-byok-profiles-v1\",\"{\\\"version\\\":1,\\\"selectedId\\\":\\\"f5961104-bfb2-414a-8feb-87b3e50a2892\\\",\\\"updatedAt\\\":\\\"2026-"
+      "detail": "[[\"nsweb-byok-profiles-v1\",\"{\\\"version\\\":1,\\\"selectedId\\\":\\\"d8468c38-037c-47c0-93a0-6390126b3481\\\",\\\"updatedAt\\\":\\\"2026-"
     },
     {
       "id": "6",

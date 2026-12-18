@@ -129,8 +129,8 @@ s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Honest status" });
 TITLE(s, "Drop it into any agentic site", false);
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 1.4, w: 5.6, h: 3.1, fill: { color: NAVY }, line: { color: NAVY, width: 0 }, rectRadius: 0.1 });
 txt(s, 'import { TrustMeshGuard,\n  createGuardedFetch } from "qubro-trustmesh";\n\nconst guard = new TrustMeshGuard(\n  { minTrustScore: 80 });\nglobalThis.fetch = createGuardedFetch(guard,\n  { pageOrigin: location.origin });\n\n// before the official runtime starts', { x: 0.75, y: 1.6, w: 5.2, h: 2.8, fontSize: 13, fontFace: "Courier New", color: "D6E2F5", valign: "top" });
-const facts = [["Apache-2.0", "Open source, no runtime dependencies"], ["83 tests", "WebCrypto only, typecheck clean"], ["Static hosting", "No backend, official runtime unmodified"]];
-facts.forEach((f, i) => { const y = 1.4 + i * 1.05; txt(s, f[0], { x: 6.5, y, w: 3, h: 0.4, fontSize: 20, bold: true, color: BLUE }); txt(s, f[1], { x: 6.5, y: y + 0.42, w: 3, h: 0.5, fontSize: 13, color: "334155", valign: "top" }); });
+const facts = [["Apache-2.0", "Open source, no runtime dependencies"], ["83 tests", "WebCrypto only, typecheck clean"], ["Static hosting", "No backend, official runtime unmodified"], ["Stage 1 script", "Organisers' check passes on local copies of all 4 sites"]];
+facts.forEach((f, i) => { const y = 1.4 + i * 0.9; txt(s, f[0], { x: 6.5, y, w: 3, h: 0.4, fontSize: 20, bold: true, color: BLUE }); txt(s, f[1], { x: 6.5, y: y + 0.42, w: 3, h: 0.5, fontSize: 13, color: "334155", valign: "top" }); });
 s.addNotes("The guarded fetch intercepts the runtime's manifest fetches and returns HTTP 403 for untrusted peers.");
 
 // 12 Close

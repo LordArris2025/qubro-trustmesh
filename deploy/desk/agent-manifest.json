@@ -20,6 +20,14 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "verify_vendor"
+    ]
+  },
   "allowed_peers": [
     "https://qubro-tm-a.vercel.app",
     "https://qubro-tm-b.vercel.app",

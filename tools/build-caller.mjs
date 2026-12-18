@@ -20,7 +20,7 @@ const urls = { a: given.a ?? "http://localhost:8101", b: given.b ?? "http://loca
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(path.join(SKILL, "runtime"), path.join(OUT, "runtime"), { recursive: true });
-for (const f of ["index.html", "style.css", "app.js", "demo-llm.js", "caller.hocon", "playground.html", "playground.js"]) cpSync(path.join(TM, "caller", f), path.join(OUT, f));
+for (const f of ["index.html", "style.css", "app.js", "demo-llm.js", "caller.hocon", "site-actions.js", "playground.html", "playground.js"]) cpSync(path.join(TM, "caller", f), path.join(OUT, f));
 cpSync(path.join(TM, "brand/logo.svg"), path.join(OUT, "logo.svg"));
 cpSync(path.join(TM, "brand/favicon.svg"), path.join(OUT, "favicon.svg"));
 cpSync(path.join(TM, "bench/payloads.json"), path.join(OUT, "payloads.json"));
@@ -32,6 +32,7 @@ const manifest = {
   brand: "Qubro TrustMesh",
   networks: [{ name: "procurement_desk", front_man: "procurement_desk", hocon: "./procurement_desk.network.json", description: "Procurement desk that verifies vendor agents before they run.", tags: ["agentified-website", "trust"], sample_queries: ["Quote: parcel 20 kg, Kuala Lumpur to Penang."] }],
   llm_router: { base_url: "https://api.otari.ai/api/v1", mock: false, byok_router: "https://api.otari.ai/api/v1" },
+  actions: { version: 1, module: "./site-actions.js", bridge: "./bridge/action-bridge.html", agentTools: ["verify_vendor"] },
   allowed_peers: origins,
   peer_policy: { mode: "closed", deny_origins: [], note: "Calls only the vendor sites in allowed_peers, after TrustMesh verifies them and the visitor agrees." },
   agent_mcp: { protocol: "trustmesh-agent-mcp/v1", network: "procurement_desk", front_man: "procurement_desk", available: false, reason: "This is a static bundle; a public MCP facade requires an application host." },
@@ -45,5 +46,5 @@ writeFileSync(path.join(OUT, "config.json"), JSON.stringify({ version: VERSION, 
 const bn = (...x) => execFileSync("node", [path.join(SKILL, "scripts/build_network.mjs"), "procurement_desk.hocon", "--manifest", "agent-manifest.json", ...x], { cwd: OUT }).toString();
 cpSync(path.join(OUT, "caller.hocon"), path.join(OUT, "procurement_desk.hocon"));
 bn(); const out = bn("--check");
-writeFileSync(path.join(OUT, "_headers"), "/agent-manifest.json\n  Access-Control-Allow-Origin: *\n/runtime/sandbox-worker.js\n  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n");
+writeFileSync(path.join(OUT, "_headers"), "/agent-manifest.json\n  Access-Control-Allow-Origin: *\n/bridge/*\n  Access-Control-Allow-Origin: *\n/runtime/sandbox-worker.js\n  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'\n");
 console.log("caller built:", OUT, "|", out.trim().split("\n").filter((l) => /Agents|OK|ERROR/.test(l)).join(" | "));

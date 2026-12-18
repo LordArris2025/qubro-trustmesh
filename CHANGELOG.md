@@ -1,7 +1,18 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v40 is written `40.0.0` there.)
+(`package.json` needs semver, so v42 is written `42.0.0` there.)
+
+## v42 (2026-12-18)
+- Documents brought up to date with v41: README, `docs/DEVPOST.md`, judges guide PDF, blueprint PDF and slides now mention the desk's site action `verify_vendor` and that the organisers' Stage 1 script passes on local copies of the desk and the three vendor sites. They do not claim a live-URL result; run `bash tools/semak.sh` for that. Judges pack rebuilt.
+
+## v41 (2026-12-18)
+- Fix: the organisers' official Stage 1 script (`conformance/check_site.mjs` in cognizant-ai-labs/agentic-web, the script the judges run) FAILED the procurement desk on two checks: N10 `network.grounded` (the desk network had no grounded capability) and P1 `page.runs` (in demo mode the desk's visible runtime panel was pinned to the in-page scripted router, so a visitor's message never produced a model request).
+- The desk now registers one real site action, `verify_vendor` (`caller/site-actions.js`, listed in `actions.agentTools`, with the build-generated `bridge/action-bridge.html`). It runs TrustMesh's verification on one allowed vendor site and returns trusted, score, gate and reasons. The desk agent's network lists `website_verify_vendor`.
+- The visible runtime panel in `#agent-app` is now the stock panel in every mode: a visitor's own key goes to the published router (Otari by default, or the router set in AI model settings). Demo-mode vendor calls use a second, hidden runtime instance wired to the scripted model, so the demo still needs no key. Live mode is unchanged.
+- Result on local copies with the official script: desk, vendor A, B and C PASS. Remaining WARNs: S2 (localhost, not HTTPS) and, for the desk, P5 (the verify_vendor call reads a partner's public manifest before the visitor is asked; running the partner's network still waits for consent).
+- `tools/semak.sh` now also runs the official script on the live desk. `tools/oaw_check.py` has a new Stage 1 check 1.15 for a grounded capability on every site.
+- Checked: day4 17/17, day6 39/39, spec checks 21/21, unit tests 83.
 
 ## v40 (2026-12-17)
 - Added `tools/semak.sh`: one command (`bash tools/semak.sh`) that downloads the public GitHub repo, runs `oaw_check.py` on that copy with live URL and YouTube checks, then runs `check-live`. `oaw_check.py` now also exits 1 when a URL check fails.

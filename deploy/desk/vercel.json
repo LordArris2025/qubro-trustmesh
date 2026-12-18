@@ -10,6 +10,15 @@
       ]
     },
     {
+      "source": "/bridge/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
       "source": "/runtime/sandbox-worker.js",
       "headers": [
         {

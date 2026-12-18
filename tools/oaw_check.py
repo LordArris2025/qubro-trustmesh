@@ -93,6 +93,17 @@ s1("1.11", len(shots) >= 1, "At least one screenshot of the website", f"{len(sho
 s1("1.12", bool(YOUTUBE.search(readme)), "Demo video link on YouTube is visible in the README", (YOUTUBE.search(readme) or [None])[0] if YOUTUBE.search(readme) else "no YouTube link")
 live = re.search(r"https://[\w.-]+\.(?:vercel\.app|netlify\.app|pages\.dev|github\.io|onrender\.com)\S*", readme)
 s1("1.13", bool(live), "Public site URL is in the README", live.group(0).rstrip(".,)") if live else "none")
+def grounded(sd):
+    m = man(sd); at = (m.get("actions") or {}).get("agentTools") or []
+    names = {f"website_{a}" for a in at if isinstance(a, str)}
+    for n in os.listdir(p("deploy", sd)):
+        if n.endswith(".network.json"):
+            nd = jload(p("deploy", sd, n)) or {}
+            for t in nd.get("tools", []):
+                if names & set(t.get("tools", [])): return True
+    return False
+nog = [x for x in sites if not grounded(x)]
+s1("1.15", sites and not nog, "Every site's agents can call a grounded capability (official check N10: actions.agentTools + website_ tool in the network)", ", ".join(nog) or "all sites")
 brand = []
 for f, t in docs_text.items():
     if re.search(r"\b(claude|anthropic|chatgpt|copilot)\b", t, re.I) and not f.endswith("CHANGELOG.md"): brand.append(os.path.relpath(f, ROOT))
@@ -132,6 +143,7 @@ s2(Q, 5, any(exists("docs", n) for n in os.listdir(p("docs")) if n.endswith(".pd
 s2(Q, 5, len(sites) >= 3 and exists("deploy", "desk", "demo-llm.js") and exists("video", "narration.json"), "A concrete demo that shows the idea in under two minutes")
 
 MANUAL += [
+    "Run the OFFICIAL Stage 1 script on the live desk: bash tools/semak.sh (step 4). It is what the judges run, and it must end with 'Result: PASS'.",
     "Video is under 2:00, on YouTube, set to Public (open it in a private window).",
     "Video shows the Project running in a web browser (yes if the screen recording is of the live site).",
     "Rule: video should include the ENTRANT explaining the Project. A synthetic narrator voice may not count; consider a short on-camera or own-voice intro.",

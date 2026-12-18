@@ -23,7 +23,7 @@ svg text{font-family:Inter,Arial,sans-serif}
 <tr><td>A runtime that runs the network in the browser</td><td>The official runtime, unmodified, under <code>/runtime/</code> on each site</td></tr>
 <tr><td>Interface to interact with the network</td><td>Procurement desk https://qubro-tm-desk.vercel.app and the Attack Playground (link at the top right of the desk)</td></tr>
 <tr><td>Optional interface for LLM and keys</td><td>"AI model settings (live mode)" on the desk: own key, Connect with Otari, or Connect with OpenRouter</td></tr>
-<tr><td>Interacts with the site and with other agentic sites</td><td>The desk loads the vendors' networks from their own origins after verification. Each vendor's rates agent calls a registered site action <code>get_rate</code>, also shared through the official action bridge</td></tr></table>
+<tr><td>Interacts with the site and with other agentic sites</td><td>The desk loads the vendors' networks from their own origins after verification. Each vendor's rates agent calls a registered site action <code>get_rate</code>, also shared through the official action bridge. The desk's own agent has the site action <code>verify_vendor</code>. The organisers' <code>conformance/check_site.mjs</code> passes on local copies of the desk and all three vendor sites</td></tr></table>
 
 <h2>3. Try it in 2 minutes (no account, no key)</h2>
 <ol>
@@ -53,7 +53,7 @@ svg text{font-family:Inter,Arial,sans-serif}
 
 <h2>5. Where to see each judging criterion</h2>
 <table><tr><th style="width:26%">Criterion</th><th>Evidence</th></tr>
-<tr><td>Technological implementation</td><td>Official runtime and manifest untouched. Guard installed by wrapping <code>fetch</code> before the runtime starts. 83 unit tests, 39 end-to-end checks of the site action, 17 desk checks, and 21 checks derived from the specification's seven interoperability checks (localhost, scripted router).</td></tr>
+<tr><td>Technological implementation</td><td>Official runtime and manifest untouched. Guard installed by wrapping <code>fetch</code> before the runtime starts. 83 unit tests, 39 end-to-end checks of the site action, 17 desk checks, and 21 checks derived from the specification's seven interoperability checks (localhost, scripted router), and the organisers' Stage 1 script on local copies of all four sites.</td></tr>
 <tr><td>Design</td><td>One flow a buyer understands: request, verify, allow, decision, receipt. A visible reason for every block. Works at phone width.</td></tr>
 <tr><td>Potential impact</td><td>Any agentic site can drop in the SDK (<code>npm install qubro-trustmesh</code>) and sign its manifest with the signer tool. The benchmark sets and the Playground are published for others to measure their own defenses.</td></tr>
 <tr><td>Quality of the idea</td><td>Trust before execution, containment by structure (schema lock) rather than by guessing at wording, and evidence a third party can re-verify.</td></tr></table>
