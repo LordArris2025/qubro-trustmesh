@@ -2,6 +2,8 @@
 
 # Qubro TrustMesh
 
+> **Stage 1 check:** the organisers' script `node conformance/check_site.mjs <site url>` ends with `Result: PASS` on our live procurement desk (https://qubro-tm-desk.vercel.app/, run on 18 Dec 2026) and on local copies of vendor sites A, B and C. The only warning is that the desk reads a partner's public manifest before asking the visitor (the partner's network still runs only after consent). The one real-model request was skipped because no key was set. Run it yourself: `node conformance/check_site.mjs https://qubro-tm-desk.vercel.app/`.
+
 **A padlock for AI agents.** A browser-native trust layer for agentic websites: check who a peer agent is before it runs, and contain what it sends back. Static hosting only, no backend. It drops into the [`agentic-web`](https://github.com/cognizant-ai-labs/agentic-web) runtime through a guarded `fetch`, and the runtime itself is not modified.
 
 1. **Signed manifests.** Ed25519 detached signature next to the site's `agent-manifest.json` (the manifest file is untouched), origin binding, expiry, artifact digests, key pinning on first use.
@@ -22,7 +24,7 @@ Quote the held-out figure. The rules were tuned while looking at the first set, 
 
 Procurement desk and Attack Playground: https://qubro-tm-desk.vercel.app . Vendor sites (official `agent-manifest.json`, two-agent network, signed): https://qubro-tm-a.vercel.app , https://qubro-tm-b.vercel.app , and a rogue one that replays a signature, https://qubro-tm-c.vercel.app . The demo mode needs no AI key (it uses a scripted vendor model); the Live mode takes your own key, kept in the browser.
 
-Each vendor has one grounded capability, a registered site action `get_rate` that computes the price in code, also shared with other agent sites through the official action bridge. `node day6/spec-checks.mjs` runs the seven interoperability checks of the specification against these vendors (21 checks, localhost, scripted router, unmodified runtime). The desk's own agent has a grounded site action `verify_vendor` (TrustMesh verification of one allowed vendor). We also ran the organisers' Stage 1 conformance script (`conformance/check_site.mjs` from cognizant-ai-labs/agentic-web) on local copies of the procurement desk and the three vendor sites: all four pass.
+Each vendor has one grounded capability, a registered site action `get_rate` that computes the price in code, also shared with other agent sites through the official action bridge. `node day6/spec-checks.mjs` runs the seven interoperability checks of the specification against these vendors (21 checks, localhost, scripted router, unmodified runtime). The desk's own agent has a grounded site action `verify_vendor` (TrustMesh verification of one allowed vendor). We also ran the organisers' Stage 1 conformance script (`conformance/check_site.mjs` from cognizant-ai-labs/agentic-web): PASS on the live procurement desk and on local copies of the three vendor sites.
 
 Demo video (under 2 minutes): https://youtu.be/HIfaf7kgPqc
 

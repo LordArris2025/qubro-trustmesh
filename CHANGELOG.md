@@ -1,7 +1,10 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v45 is written `45.0.0` there.)
+(`package.json` needs semver, so v46 is written `46.0.0` there.)
+
+## v46 (2026-12-18)
+- The Stage 1 conformance result (organisers' `conformance/check_site.mjs`) is stated at the top of the README, `docs/DEVPOST.md` and the judges guide: PASS on the live desk (run with `tools/semak.sh` on 18 Dec 2026, v45 deployment; only warning P5) and on local copies of vendors A, B and C. The real-model request was skipped (no key set).
 
 ## v45 (2026-12-18)
 - Tidy: removed `docs/VIDEO_SCRIPT.md` (the video is published on YouTube). `tools/oaw_check.py` no longer looks for it.

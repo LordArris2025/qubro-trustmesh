@@ -4,6 +4,10 @@ Paste each section into the matching Devpost field. Items marked CONFIRM need yo
 
 ---
 
+**Stage 1 check:** the organisers' script `node conformance/check_site.mjs <site url>` ends with `Result: PASS` on our live procurement desk (https://qubro-tm-desk.vercel.app/, run on 18 Dec 2026) and on local copies of vendor sites A, B and C. The only warning is that the desk reads a partner's public manifest before asking the visitor (the partner's network still runs only after consent). The one real-model request was skipped because no key was set. Run it yourself: `node conformance/check_site.mjs https://qubro-tm-desk.vercel.app/`.
+
+---
+
 ## Project name
 Qubro TrustMesh
 
@@ -32,7 +36,7 @@ The open agentic web lets a site publish an agent network that other sites, and 
 - The rates agent uses one grounded capability: a registered site action, `get_rate`, which computes the price in code. The same read is shared with other agentic sites through the official action bridge.
 - The procurement desk's own agent also has one grounded capability: a registered site action, `verify_vendor`, which runs TrustMesh's verification on one allowed vendor site and returns the verdict. The visitor's chat in the desk's AI model settings uses the stock runtime panel and the published router.
 - The procurement desk (https://qubro-tm-desk.vercel.app) is the caller. It loads a named network from a second origin only after verification, keeps the visitor's key and router with the caller, and shows visible errors for a denied origin, a replayed signature, a cycle and an exceeded budget.
-- We ran the seven interoperability checks from the specification against our own vendors in real Chromium on the unmodified runtime: 21 checks pass (`day6/spec-checks.mjs`). The runtime's own tests also pass. We also ran the organisers' Stage 1 conformance script (`conformance/check_site.mjs` from cognizant-ai-labs/agentic-web) on local copies of the procurement desk and the three vendor sites: all four pass.
+- We ran the seven interoperability checks from the specification against our own vendors in real Chromium on the unmodified runtime: 21 checks pass (`day6/spec-checks.mjs`). The runtime's own tests also pass. We also ran the organisers' Stage 1 conformance script (`conformance/check_site.mjs` from cognizant-ai-labs/agentic-web): PASS on the live procurement desk and on local copies of the three vendor sites.
 
 ## How we built it
 TypeScript, WebCrypto only, no runtime dependencies, Apache-2.0. A small SDK (verifier, scorer, reply firewall, redactor, ledger, guarded fetch) hooks into the official runtime by wrapping `fetch` before the runtime starts. The vendor sites, the procurement desk and the Playground are static files deployed on Vercel. Tests: 83 unit tests, plus end-to-end checks in real Chromium (17 for the desk, 12 for the Playground, 21 for the specification checks, 39 for the site action).

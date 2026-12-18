@@ -1,7 +1,7 @@
 {
   "name": "qubro-trustmesh-monorepo",
   "private": true,
-  "version": "45.0.0",
+  "version": "46.0.0",
   "description": "Qubro TrustMesh: the padlock for AI agents. VERSION file holds the project version (whole numbers); package.json needs semver, so 8.0.0 = v8.",
   "type": "module",
   "workspaces": [
