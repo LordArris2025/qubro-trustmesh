@@ -1,4 +1,0 @@
-const { chromium } = require("playwright");
-(async () => { const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
-await p.setContent(`<body style="margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b1220;color:#fff;font-family:system-ui,sans-serif"><img src="http://127.0.0.1:8100/logo.svg" width="150"><h1 style="font-size:56px;margin:18px 0 6px">Qubro TrustMesh</h1><div style="font-size:28px;color:#7dd3fc">A padlock for AI agents</div><div style="margin-top:30px;font-size:20px;color:#94a3b8">Apache-2.0 · static hosting · official runtime unmodified</div></body>`);
-await p.waitForTimeout(600); await p.screenshot({ path: "img/card.png" }); await b.close(); })();
