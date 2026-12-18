@@ -1,7 +1,10 @@
 # Changelog
 
 Whole-number versions (v1, v2, v3 ...). `VERSION` holds the current number. Every change bumps it.
-(`package.json` needs semver, so v43 is written `43.0.0` there.)
+(`package.json` needs semver, so v44 is written `44.0.0` there.)
+
+## v44 (2026-12-18)
+- Tidy: removed the `video/` folder (demo video build scripts; the finished video is on YouTube) and the old `docs/Qubro_TrustMesh_v4_Blueprint.pdf` (the v5 blueprint replaces it). README, HANDOVER, the video script and `tools/oaw_check.py` no longer refer to them. Older changelog entries still name `video/` as it was at the time.
 
 ## v43 (2026-12-18)
 - Fix: the blueprint's sprint status table (Table 8) was out of date (D6 "live URL pending", D7 "not started"). It now shows D6 done and D7 submitted, with the live run of the organisers' script still to confirm. Blueprint PDF and judges pack rebuilt.

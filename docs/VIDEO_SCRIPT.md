@@ -38,7 +38,7 @@ Edit one ledger entry, and the chain visibly breaks.
 
 In the Attack Playground, you can fire your own injection and see which stage stops it.
 
-**L1** (9.5 s, still: owner's screenshot of the Live-mode test, `video/live-test.png`)
+**L1** (9.5 s, still: owner's screenshot of the Live-mode test, the Live-mode test screenshot)
 
 We also ran it live with a real model, Meta Muse Spark 1.2. Both vendors answered in the strict format, and the firewall accepted both.
 

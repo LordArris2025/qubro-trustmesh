@@ -81,7 +81,7 @@ const reply = await guard.inspectInbound(rawPeerReply, { origin: "https://vendor
 
 ## Layout
 
-`packages/sdk` (library, WebCrypto only, no runtime dependencies) · `tools` (signer, vendor and caller builders) · `caller` (procurement desk and Playground) · `bench` (corpora and results) · `day2`..`day6` (end-to-end and specification checks in real Chromium) · `video` (demo video sources) · `docs` (blueprint PDF, pitch deck, design notes).
+`packages/sdk` (library, WebCrypto only, no runtime dependencies) · `tools` (signer, vendor and caller builders) · `caller` (procurement desk and Playground) · `bench` (corpora and results) · `day2`..`day6` (end-to-end and specification checks in real Chromium) · `docs` (blueprint PDF, pitch deck, design notes).
 
 Project version: see `VERSION` (whole numbers). Changes: `CHANGELOG.md`.
 
